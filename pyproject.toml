@@ -1,0 +1,20 @@
+[project]
+name = "verdemol-learning"
+version = "0.1.0"
+description = "20-week end-to-end learning repository for VerdeMol (Cross-Domain Molecular Safety, Ecotoxicity & Human ADMET Platform)"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "pandas>=2.2.0",
+    "pyarrow>=17.0.0",
+    "numpy>=1.26.0",
+    "scikit-learn>=1.5.0",
+    "matplotlib>=3.9.0",
+    "jupyter>=1.1.0",
+    "nbconvert>=7.16.0",
+    "pytest>=8.3.0",
+    "ruff>=0.7.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

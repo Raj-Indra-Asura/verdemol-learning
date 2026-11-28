@@ -1,0 +1,30 @@
+name: Validate Week 01 Reference Build
+
+on:
+  push:
+    paths:
+      - ".github/workflows/validate-week-01-reference.yml"
+      - "reference-implementation/**"
+      - "datasets/mini_samples/**"
+  pull_request:
+    paths:
+      - ".github/workflows/validate-week-01-reference.yml"
+      - "reference-implementation/**"
+      - "datasets/mini_samples/**"
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: "reference-implementation/uv.lock"
+      - name: Install Python
+        run: uv python install 3.11
+      - name: Install the locked Week 01 project
+        run: uv sync --project reference-implementation --extra test --frozen
+      - name: Run unit tests
+        working-directory: reference-implementation
+        run: uv run --extra test --frozen pytest -q

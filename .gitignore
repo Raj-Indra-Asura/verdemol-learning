@@ -1,0 +1,28 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Full research inputs are local only, regardless of filename or license.
+/datasets/raw/
+/reference-implementation/artifacts/
+
+# License Firewall: NEVER commit raw ApisTox (CC-BY-NC-4.0) data or checkpoints
+data/raw/apistox*
+datasets/raw/apistox*
+**/apistox*.csv
+**/apistox*.parquet
+checkpoints/
+mlruns/
+wandb/
+*.ckpt
+*.pt
+*.pth
+
+# OS / Editor
+.DS_Store
+.vscode/

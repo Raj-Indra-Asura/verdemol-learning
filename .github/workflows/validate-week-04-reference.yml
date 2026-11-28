@@ -1,0 +1,32 @@
+name: Validate Week 04 Reference Build
+
+on:
+  push:
+    paths:
+      - ".github/workflows/validate-week-04-reference.yml"
+      - "reference-implementation/**"
+      - "datasets/mini_samples/**"
+      - "roadmap/week-04-featurizer-registry-and-sanity-baselines/**"
+  pull_request:
+    paths:
+      - ".github/workflows/validate-week-04-reference.yml"
+      - "reference-implementation/**"
+      - "datasets/mini_samples/**"
+      - "roadmap/week-04-featurizer-registry-and-sanity-baselines/**"
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: "reference-implementation/uv.lock"
+      - name: Install Python
+        run: uv python install 3.11
+      - name: Install the locked Week 04 project
+        run: uv sync --project reference-implementation --extra test --frozen
+      - name: Run Week 04 tests
+        working-directory: reference-implementation
+        run: uv run --extra test --frozen pytest -q tests/test_features.py

@@ -1,0 +1,11 @@
+name,domain,smiles,note
+aspirin,human_drug,CC(=O)Oc1ccccc1C(=O)O,Classic oral drug (Lipinski compliant)
+caffeine,human_drug,Cn1cnc2c1c(=O)n(C)c(=O)n2C,CNS stimulant
+ibuprofen,human_drug,CC(C)Cc1ccc(C(C)C(=O)O)cc1,NSAID
+acetaminophen,human_drug,CC(=O)Nc1ccc(O)cc1,Analgesic
+metformin_hcl_salt,human_drug,CN(C)C(=N)NC(=N)N.Cl,Disconnected HCl salt test case
+imidacloprid,agrochemical,O=[N+]([O-])NC1=NCCN1Cc1ccc(Cl)nc1,Neonicotinoid reference
+atrazine,agrochemical,CCNc1nc(Cl)nc(NC(C)C)n1,Herbicide reference
+karanjin,bd_botanical,COc1c(-c2ccccc2)oc2ccc3occc3c2c1=O,Pongamia pinnata (Karanja) furanoflavonoid
+pongamol,bd_botanical,COc1ccc2occc2c1C(=O)CC(=O)c1ccccc1,Pongamia pinnata (Karanja) beta-diketone
+thymol,bd_botanical,Cc1ccc(C(C)C)c(O)c1,Natural monoterpene phenol

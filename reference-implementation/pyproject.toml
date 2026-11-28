@@ -1,0 +1,43 @@
+[project]
+name = "verdemol-reference"
+version = "0.1.0"
+description = "Reference build for the VerdeMol learning book"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "rdkit>=2024.3.1,<=2025.3.6",
+    "pandas>=2.2,<3",
+    "pyarrow>=17.0,<27",
+    "scikit-learn>=1.5,<2",
+    "scikit-fingerprints>=1.14,<2",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.3,<9",
+]
+notebook = [
+    "jupyter>=1.1,<2",
+]
+
+[project.scripts]
+verdemol-standardize = "verdemol.data.standardize:main"
+verdemol-fetch = "verdemol.data.fetchers:fetch_main"
+verdemol-prepare = "verdemol.data.fetchers:prepare_main"
+verdemol-split = "verdemol.splits.splitters:main"
+verdemol-audit-splits = "verdemol.splits.audit:main"
+verdemol-featurize = "verdemol.features.registry:main"
+verdemol-baselines = "verdemol.features.baselines:main"
+
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/verdemol"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

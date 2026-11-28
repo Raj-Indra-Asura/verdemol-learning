@@ -1,0 +1,11 @@
+# The book's reference implementation
+
+This is the home for the **complete AI-built version of VerdeMol** used to check the teaching. It is not the learner's production repo and it is not a set of answer snippets. The learner still builds `verdemol` independently. **Current status: Weeks 01–03 reference builds passed their recorded tests and full pinned-data replays. Week 04 passed the locked install, 58-test repository suite, fresh-kernel lab, six-feature cache replay across 26,015 unique molecular graphs, and 70 task/split baseline runs with 427,095 unique OOF predictions. Human review is pending; Weeks 05–20 and the connected end-to-end project are not yet verified.**
+
+For each technical chapter, an author follows that chapter's instructions from its stated starting point. Implement the corresponding product files and tests here, keeping the planned product paths relative to this directory. Build on the last verified chapter rather than creating 20 unrelated demos. If the author needs a step the notes do not teach, fix the notes and replay the check.
+
+Use the [pinned research inputs](../datasets/README.md) for claims about the full benchmarks. The ten-row practice file is fine for a fast smoke test, not for those claims. Put generated datasets, models and detailed run outputs under the local-only `artifacts/` folder. Keep source code, tests, configuration and reproducible commands in Git; record only non-sensitive, permitted evidence in the book.
+
+For each run, the author records in the week's checklist: **reference code version, environment, data file IDs/checksums, command, expected result, observed result and status** (`passed`, `failed`, `not run`, or `blocked`). Include one failure case, not just the successful path. Keep learner checkboxes blank. A negative scientific finding may be valid even when a numerical release target fails.
+
+Before calling the book end-to-end verified, replay the connected path from raw inputs through split checks, model comparisons, uncertainty, screening, service and clean install, and account for [all release gates](../release-records/README.md). Local demos do not prove external deployment, publication or permission to share. Review-only weeks need a replay, not new features; no AI-written upstream contributions.

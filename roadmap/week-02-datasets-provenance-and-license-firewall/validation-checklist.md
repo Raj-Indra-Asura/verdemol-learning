@@ -1,0 +1,51 @@
+# Week 02 checklist: datasets, provenance & License Firewall
+
+Keep the learner boxes blank until you complete the work in your own `verdemol`. The author records separate reference-build evidence below.
+
+**Connects from:** [Week 01 checklist](../week-01-project-understanding-and-smiles/validation-checklist.md) (`standardize_smiles` cleaner and IDs) · **Hands on to:** [Week 03 build task](../week-03-splitters-and-tanimoto-leakage-audit/build-task.md) (Parquet tables, `row_id`, `inchikey`, `has_label_conflict`, split/taxonomy fields, and `provenance_manifest.json`).
+
+## Learner checks
+
+- [ ] **Dependencies & imports:** `pandas>=2.2` and `pyarrow>=17.0` are declared alongside `rdkit` in `pyproject.toml`, `uv.lock` is updated, and importing `rdkit`, `pandas`, and `pyarrow` succeeds inside the project Python 3.11 environment.
+  - *If it fails:* check you are running the project `.venv` Python rather than system Python; revisit [1. Update project dependencies and lockfile](learning-notes.md#1-update-project-dependencies-and-lockfile).
+- [ ] **Focused unit & fixture tests:** `pytest` passes all unit and synthetic fixture checks (checksum parsing, byte/digest mismatch detection, path traversal rejection, atomic download failure recovery, ApisTox split overlap rejection, ADORE ZIP streaming, TDC label-conflict flags and strict vs. quarantined invalid SMILES, LOTUS `Archaeplastida` filtering, License Firewall flags, and Parquet tamper detection).
+  - *If it fails:* read the failing assertion and trace it back to [How to do this week's work](learning-notes.md#how-to-do-this-weeks-work).
+- [ ] **CPU lab run:** Execute [Week 02 lab](../../notebooks/week-02-lab.ipynb) from a fresh kernel (**Kernel → Restart Kernel and Run All**) on CPU. Record Python/RDKit/PyArrow versions, command, elapsed wall time (`< 25 s`), and peak RAM (`< 1.5 GB`). Confirm invented target numbers remain explicitly labeled **synthetic**.
+  - *If it fails:* confirm Jupyter was started from the repository root using the project environment.
+- [ ] **Offline raw verification:** `verdemol-fetch all --manifest datasets/sources.tsv --cache-dir datasets/raw --check` verifies all 18 raw files (`517,940,910` bytes) offline and exits `0`; corrupting a test fixture triggers a `ValueError` and exits `1` without overwriting the file.
+  - *If it fails:* delete only the damaged file in `datasets/raw/` and restore it with `python datasets/fetch.py <group>`.
+- [ ] **Full Parquet preparation & reconciliation:** Running `verdemol-prepare --group all` produces all nine Zstd-compressed Parquet tables, `rejected_rows.parquet`, and `provenance_manifest.json` under the Git-ignored artifacts folder (`< 150 MB` total). Confirm `retained + rejected == raw` for every task, including `Solubility_AqSolDB` (`9,980 + 2 == 9,982`), and check `TASK_SPECS` units/directions (`LD50_Zhu` vs. `ADORE`).
+  - *If it fails:* verify raw checksums first and check strict vs. quarantine flags; revisit [4. Standardize and reconcile each source table into Parquet](learning-notes.md#4-standardize-and-reconcile-each-source-table-into-parquet).
+- [ ] **Re-read & tamper verification:** `verdemol-prepare --verify-only` re-reads every Parquet file from disk and confirms row counts and `SHA-256` checksums match `provenance_manifest.json`; modifying a single byte in a test Parquet file causes verification to fail.
+  - *If it fails:* do not edit Parquet files manually; re-run `verdemol-prepare` from verified `datasets/raw/`.
+- [ ] **License Firewall & Git check:** Confirm raw `ApisTox` CSVs, `datasets/raw/`, and `artifacts/` remain untracked and ignored by Git (`python validation/validate_repo.py` passes with `0` errors). See [sharing rules](../../LICENSE_FIREWALL.md).
+
+Continue to the quiz. The journal and progress tracker come **after** it.
+
+## Author's reference evidence
+
+- [x] **Reference module & tests implemented:** `reference-implementation/src/verdemol/data/fetchers.py` (`verdemol_reference==0.1.0`) and `reference-implementation/tests/test_fetchers.py` (12 test functions added alongside the 30 Week 01 tests).
+- [x] **Connected unit & fixture suite (`pytest`):** `reference-implementation/.venv/bin/pytest -q reference-implementation/tests/` — **58 passed in 5.33 s** using Python 3.11.18, RDKit 2025.03.6, pandas 2.3.3, pyarrow 26.0.1, pytest 8.4.2. This includes the Week 02 checksum, firewall, strict/quarantine, ZIP-streaming, Parquet and source-preparation fixtures. Status: `passed`.
+- [x] **Week 02 CPU lab execution:** Executed all cells in a fresh `python3` kernel via `reference-implementation/.venv/bin/jupyter nbconvert --to notebook --execute --ExecutePreprocessor.kernel_name=python3 --output-dir reference-implementation/artifacts/week-02 --output executed-week-02-lab.ipynb notebooks/week-02-lab.ipynb` — **10.53 s** wall time, `283,688 KiB` (`277.0 MiB`) peak process-tree RSS (sampled every 100 ms with `psutil`). Observed synthetic fixture strict rejection (`Invalid SMILES: 'C1CC'`), quarantine reconciliation (`12 + 1 == 13`), conflict flagging on `synthetic_ethanol_a` / `synthetic_ethanol_b`, and License Firewall flags. Status: `passed`.
+- [x] **Full raw input checksum verification:** `reference-implementation/.venv/bin/verdemol-fetch all --manifest datasets/sources.tsv --cache-dir datasets/raw --check` — verified all 18 files (`517,940,910` bytes across ApisTox, ADORE, TDC, and LOTUS) offline with exit code `0`. Status: `passed`.
+- [x] **Full dataset preparation, reconciliation & Parquet verification:**
+  - Command: `reference-implementation/.venv/bin/verdemol-prepare --group all --raw-dir datasets/raw --output-dir reference-implementation/artifacts/week-02 --sources-manifest datasets/sources.tsv` followed by `--verify-only` (total artifact directory size: **25,796 KiB / ~25.2 MiB**; refreshed wall time after adding the Week 01 `standardize.py` aromatic cyclopentadienyl-anion round-trip guard: **277.33 s**, verified cleanly with `verdemol-prepare --verify-only`). Status: `passed`.
+  - `apistox.parquet`: `1,035` raw → `1,035` retained (`296` toxic, `739` non-toxic, `141` mixtures, `0` duplicates, `828` train / `207` test across MaxMin, Time, Random), `95,777` bytes, `sha256:9e303a706f1347e25531edebb7d768d2cef1ba813f30302a2a09f9ebdd0a1b56`.
+  - `adore.parquet`: `33,448` raw → `33,448` retained (`2,352` unique InChIKeys, `1,661` duplicate groups reflecting multi-species/assay rows, `26,114` fish `t-F2F`, `6,630` crusta, `704` algae, `28,912` `a-CA2F-same`, `10,910` `a-CA2F-diff`), `2,044,079` bytes, `sha256:3898e80a294edf779bb0e48625f96a8586735bb6f76b5b83f342554ef13cfc72`.
+  - Six TDC tasks (`29,975` raw vs. `29,945` plan → `29,973` retained + `2` quarantined):
+    - `dili.parquet`: `475` raw → `475` retained (`0` dup, `0` conflict), `30,258` bytes, `sha256:83e0cd8e63579afa30b6e35115ac7ab1ceca5f3b6fd50f62bb93187496048252`.
+    - `herg.parquet`: `655` raw → `655` retained (`33` dup groups, `8` label conflicts), `45,250` bytes, `sha256:1adf2a1233fea9a314850275983188f25106e62f798ff99677840104a568c5f0`.
+    - `ames.parquet`: `7,278` raw → `7,278` retained (`30` dup groups, `2` label conflicts), `319,853` bytes, `sha256:f5c2d08ed9225e69d10a6d48584488d00b27a8442969a9979a76fe6cde2d074f`.
+    - `ld50_zhu.parquet`: `7,385` raw → `7,385` retained (`37` dup groups, `30` conflicts), `422,417` bytes, `sha256:ba288e106aab2e26e0194d6e12036c4730c9dfbea28790648ae24b156656c9f8`.
+    - `lipophilicity_az.parquet`: `4,200` raw → `4,200` retained (`0` dup, `0` conflict), `245,747` bytes, `sha256:bd34d40ffa4865bc25dfe1732b86f44e245b1695e82e3ea6c2ae259ea908f0c3`.
+    - `solubility_aqsoldb.parquet`: `9,982` raw → `9,980` retained + `2` quarantined (`line 4794` & `line 5045`, explicit-valence nitrogen), `7` dup groups (`7` conflicts), `625,731` bytes, `sha256:e8f599e5a9f18277c5c2bdc7e255c02e4c59a0502fadd2038c11021d37495460` (updated after Week 01 `standardize.py` preserved round-trip validity on cyclopentadienyl-metal row `solubility_aqsoldb:05498`).
+  - `lotus_plantae.parquet`: `709,740` metadata rows (`151,174` excluded: `59,594` missing kingdom, `57,029` `Fungi`, `34,551` `Metazoa`) → `558,566` `Archaeplastida` plant occurrences → `152,396` unique standardized structures (`449` neem structures, `276` karanja structures, `0` rejected), **current lock replay:** `22,509,579` bytes, `sha256:41d4c085999954da97b740639d31163bb9d1fadf15deccb6329a5a689a1b5eda`. (The bytes differ from the earlier 2025.09.6 run, so do not compare that older hash against the current 2025.03.6 lock.)
+  - `rejected_rows.parquet`: `2` quarantined rows, `sha256:3621e37b34fd6d452d05e44984d9278a9f34f3123b35b31a5a68a5180c372352`.
+- [x] **Failure-case verification on real input:** `verdemol-prepare --group tdc --raw-dir datasets/raw --output-dir /tmp/test_strict_tdc --skip-raw-check --strict` exited `1` with `dataset preparation failed: solubility_aqsoldb line 4794: Invalid SMILES` (explicit-valence nitrogen string in `3-methyl-n-oxidepyridine`) and wrote no `solubility_aqsoldb.parquet` or `provenance_manifest.json`. Status: `passed`.
+- [x] **Lockfile regeneration & frozen sync:** The connected Week 01–04 lock resolves **138 packages**, including RDKit 2025.03.6, pandas 2.3.3, PyArrow 26.0.1 and scikit-fingerprints 1.18.0. `uv lock --check --offline` and `uv sync --extra test --frozen` pass. The earlier container-specific network blocker is resolved and is no longer evidence for the current lock. Status: `passed`.
+- [x] **Fresh connected-data replay:** The pinned 18 source files passed manifest verification. Preparation reconciled ApisTox 1,035/0, ADORE 33,448/0, DILI 475/0, hERG 655/0, AMES 7,278/0, LD50 7,385/0, lipophilicity 4,200/0, solubility **9,980 retained + 2 rejected = 9,982 raw**, and LOTUS 558,566 plant occurrences → 152,396 structures. The current RDKit 2025.03.6 LOTUS Parquet SHA-256 is `41d4c085999954da97b740639d31163bb9d1fadf15deccb6329a5a689a1b5eda`; all labelled-task hashes match the recorded Week 02 evidence. A version-related LOTUS byte/hash difference is recorded, not hidden. Status: `passed`.
+- [ ] Human review of the lesson and reference evidence: pending.
+
+---
+
+**Previous:** [Build task](build-task.md) · **Next:** [Quiz](quiz.md) · **Contents:** [Contents](../../LEARNING_PATH.md)
