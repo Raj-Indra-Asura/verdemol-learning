@@ -10,6 +10,8 @@ Try reading `CCO` from the other end: `OCC`. The letters look different, but the
 
 Start with the notes, try the practice notebook, then test your own build. In Week 02 you will use these IDs to connect molecules to their original sources. An ID tells you what structure you recorded, not whether it is safe.
 
+The notes teach the ideas first, then show the before-and-after project tree and complete code for this week's changes.
+
 **Author review:** pending · [Read the lesson](learning-notes.md)
 
 ---

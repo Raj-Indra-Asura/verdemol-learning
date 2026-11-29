@@ -10,6 +10,8 @@ In Week 02 you created clean local Parquet tables with canonical SMILES, InChIKe
 
 Read the notes, run the CPU lab, try the practice questions before checking the answers, and verify the checklist. In Week 04 you will attach cached numeric features to these exact frozen row IDs and folds.
 
+The notes teach the ideas first, then show the before-and-after project tree and complete code for this week's changes.
+
 **Author review:** pending · [Read the lesson](learning-notes.md)
 
 ---

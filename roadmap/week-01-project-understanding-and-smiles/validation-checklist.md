@@ -5,7 +5,7 @@ Keep the learner boxes blank until you complete the work in your own `verdemol`.
 ## Learner checks
 
 - [ ] `uv sync --extra test --frozen` installs the project in its own Python 3.11 environment.
-- [ ] `uv run pytest` passes all focused tests, including the 15 edge cases.
+- [ ] `uv run --extra test --frozen pytest` passes all focused tests, including the 15 edge cases.
 - [ ] `CCO` and `OCC` produce the same canonical SMILES and InChIKey.
 - [ ] `CCO.Cl` returns two fragments and a true mixture flag; neither part disappears.
 - [ ] Blank and invalid SMILES report a clear error, and a bad CSV does not leave a partial output.
@@ -17,6 +17,7 @@ Keep the learner boxes blank until you complete the work in your own `verdemol`.
 
 ## Author's reference evidence
 
+- **2026-11-29, staged lesson-code check:** Extracted the complete files from the notes into a temporary learner project, resolved a fresh lock, installed the test extra, and ran its tests: **31 passed**. The extracted CLI also standardized all 10 practice rows. This checks the documented reconstruction, not a new full-data replay or human beginner review.
 - [x] Reference implementation and focused tests added; minimum 15 edge-case test cases are present.
 - [x] Connected Week 01–04 suite: `reference-implementation/.venv/bin/pytest -q reference-implementation/tests` — **58 passed** with Python 3.11.18, RDKit 2025.03.6 and pytest 8.4.2 from `uv.lock`. The 30 Week 01-focused checks remain present in that suite.
 - [x] Notebook: executed all cells in a fresh `python3` kernel with `jupyter nbconvert --to notebook --execute`; **passed** in 3.51 seconds. A 100 ms process-tree sample measured peak RSS of 222,136 KiB (about 217 MiB) on this machine; this is a local observation, not a required runtime or memory limit.

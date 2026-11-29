@@ -9,6 +9,8 @@ Turn each molecule into a repeatable table of numbers and check that row order, 
 
 Start with the notes, then run the CPU lab and build in your own `verdemol`. The checked author version lives separately in `reference-implementation/`.
 
+The notes teach the ideas first, then show the before-and-after project tree and complete code for this week's changes.
+
 **Author review:** pending · [Read the lesson](learning-notes.md) · [Build goal](build-task.md)
 
 ---

@@ -4,7 +4,7 @@
 - **Root Docs Verified:** 16
 - **Weekly Folders Verified:** 20 (× 7 files = 140)
 - **Markdown Files Scanned:** 221
-- **Relative Links Verified:** 1128
+- **Relative Links Verified:** 1142
 - **Errors Found:** 0
 
 All structural, JSON notebook, relative-link, and license-firewall checks passed.

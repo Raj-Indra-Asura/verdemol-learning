@@ -128,6 +128,8 @@ For quick exercises only, this repository includes the ten-row [practice sample]
 4. Keep the learner checkboxes blank until you perform the checks yourself.
 5. Record failures as evidence. Do not turn an expected result into a claim that a run passed.
 
+In Weeks 01–04 the notes first teach the ideas, then show the project before and after the week, the changed files, complete implementation code and tests, and checks for the handoff. These staged examples reconstruct a learning path from the current reference; they are not a claim about historical commits. Generated lockfiles, downloaded datasets and outputs are identified separately.
+
 Useful shortcuts:
 
 - [Quick navigation](QUICK_NAV.md)
@@ -151,13 +153,14 @@ Run repository integrity checks with:
 
 ```sh
 python validation/validate_repo.py
+python -m unittest discover -s validation -p 'test_*.py'
 ```
 
 Run the currently implemented reference tests with:
 
 ```sh
 uv sync --project reference-implementation --extra test --frozen
-uv run --project reference-implementation --frozen pytest -q
+uv run --project reference-implementation --extra test --frozen pytest -q
 ```
 
 Passing repository validation means the documented structure, notebooks, links and basic firewall checks pass. It does **not** by itself prove scientific quality or that Weeks 05–20 are complete.

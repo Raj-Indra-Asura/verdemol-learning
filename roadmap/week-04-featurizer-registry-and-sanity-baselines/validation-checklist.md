@@ -17,6 +17,7 @@ Keep learner boxes blank until you finish the work in your own `verdemol`. The a
 
 ## Author's reference evidence
 
+- **2026-11-29, staged lesson-code check:** Applied the Week 04 files to the temporary Week 03 project, checked and installed the reference lock and test extra: **58 cumulative tests passed**. This checks the documented reconstruction, not a new full-data replay or human beginner review.
 - [x] Implemented the feature registry, Parquet cache, split alignment, Tier-0 baselines, OOF output, CLI entry points, seven focused tests and CPU notebook.
 - [x] Locked environment: `uv lock --project reference-implementation --check --offline` resolved 138 packages, including RDKit 2025.03.6 and scikit-fingerprints 1.18.0. `uv sync --project reference-implementation --extra test --frozen` completed, and the full repository suite reported **58 passed**.
 - [x] Focused implementation checks cover cache reuse/staleness, all six feature shapes, `NaN` imputation, task/identity mismatch, duplicate prepared IDs, tautomer graph separation, baseline output and fold-local scaling.

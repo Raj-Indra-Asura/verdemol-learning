@@ -5,7 +5,7 @@
 - **Scope:** registered composition, descriptor and fingerprint features with a Parquet cache plus simple linear baselines.
 - **Hand on:** Cached numeric features keyed by molecule and settings, a feature registry, and a simple baseline table by task and split. Check row alignment and reproduce a baseline before tagging `v0.1.0`.
 
-Do this in your separate `verdemol` repository. The checked book example is in `reference-implementation/`; use it to compare outcomes, not to copy it into your production project.
+Do this in your separate `verdemol` repository. The checked book example is in `reference-implementation/`; the notes show the complete code so you can follow it and compare outcomes. Understand and check the code in your own project.
 
 ## 1. Add and lock the tools
 

@@ -46,6 +46,28 @@ REQUIRED_ROOT_FILES = [
     "Future_improvement_plan.md",
 ]
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)")
+FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+
+
+def prose_without_fenced_code(text: str) -> str:
+    """Keep Markdown prose while excluding fenced examples from link checking."""
+    prose: list[str] = []
+    fence: str | None = None
+    for line in text.splitlines(keepends=True):
+        match = FENCE_RE.match(line)
+        if fence is None:
+            if match:
+                fence = match.group(1)
+            else:
+                prose.append(line)
+        elif (
+            match
+            and match.group(1)[0] == fence[0]
+            and len(match.group(1)) >= len(fence)
+            and not match.group(2).strip()
+        ):
+            fence = None
+    return "".join(prose)
 
 
 def is_generated(path: Path) -> bool:
@@ -88,7 +110,7 @@ def main() -> int:
     link_count = 0
     for md in md_files:
         text = md.read_text(encoding="utf-8")
-        for target in LINK_RE.findall(text):
+        for target in LINK_RE.findall(prose_without_fenced_code(text)):
             if target.startswith(("http://", "https://", "mailto:")):
                 continue
             link_count += 1

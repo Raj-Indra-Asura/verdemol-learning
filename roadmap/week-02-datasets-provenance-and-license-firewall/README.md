@@ -10,6 +10,8 @@ In Week 01 you turned one SMILES string at a time into a repeatable canonical sp
 
 Read the notes, run the CPU lab on small permitted examples, try the practice questions before checking the answers, and verify the build checklist. In Week 03 you will divide these verified tables into leak-free splits without losing track of where any row came from.
 
+The notes teach the ideas first, then show the before-and-after project tree and complete code for this week's changes.
+
 **Author review:** pending · [Read the lesson](learning-notes.md)
 
 ---
